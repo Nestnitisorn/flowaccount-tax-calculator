@@ -313,6 +313,8 @@
   @media(max-width:480px){.chat-panel{right:8px;bottom:8px;height:calc(100vh - 20px)}}
 
   .hide{display:none!important}
+  .input-warn{margin-top:6px;font-size:12px;color:#b45309;background:#fff7e6;border-radius:8px;padding:6px 10px;line-height:1.5}
+  .rrow.sub span:first-child{padding-left:12px}
 </style>
 </head>
 <body>
@@ -345,7 +347,7 @@
       <div class="section-title">งวดที่คำนวณ</div>
 
       <div class="field">
-        <label>คำนวณ ณ เดือน <span class="info" tabindex="0" data-tip="เดือนที่เริ่มคำนวณภาษี ระบบจะประมาณการเงินได้ล่วงหน้าโดยคูณเงินได้ต่อเดือนด้วยจำนวนเดือนที่เหลือของปี (รวมเดือนปัจจุบัน) เช่น เริ่มเดือนกรกฎาคม = คูณ 6 เดือน เหมาะกับพนักงานที่เข้างานกลางปี">i</span></label>
+        <label>คำนวณ ณ เดือน <span class="info" tabindex="0" data-tip="เดือนของงวดเงินเดือนที่กำลังคำนวณ ระบบประมาณการเงินได้ประจำตั้งแต่เดือนนี้ถึงเดือนสุดท้ายที่ได้รับเงินเดือน (เช่น เดือนกรกฎาคม–ธันวาคม = 6 เดือน) ใช้ได้ทั้งพนักงานเข้างานกลางปีและคำนวณเดือนต่อเดือน">i</span></label>
         <select id="calcMonth">
           <option value="1">มกราคม</option>
           <option value="2">กุมภาพันธ์</option>
@@ -362,11 +364,30 @@
         </select>
       </div>
 
+      <div class="field">
+        <label>เดือนสุดท้ายที่ได้รับเงินเดือน <span class="info" tabindex="0" data-tip="ปกติเลือกธันวาคม หากพนักงานลาออกหรือหมดสัญญากลางปี ให้เลือกเดือนสุดท้ายที่ได้รับเงินเดือน ระบบจะไม่ประมาณการเงินเดือนหลังเดือนนั้น ภาษีจะไม่ถูกหักเกิน">i</span></label>
+        <select id="lastMonth">
+          <option value="1">มกราคม</option>
+          <option value="2">กุมภาพันธ์</option>
+          <option value="3">มีนาคม</option>
+          <option value="4">เมษายน</option>
+          <option value="5">พฤษภาคม</option>
+          <option value="6">มิถุนายน</option>
+          <option value="7">กรกฎาคม</option>
+          <option value="8">สิงหาคม</option>
+          <option value="9">กันยายน</option>
+          <option value="10">ตุลาคม</option>
+          <option value="11">พฤศจิกายน</option>
+          <option value="12" selected>ธันวาคม</option>
+        </select>
+        <div class="input-warn hide" id="lastMonthWarn">เดือนสุดท้ายต้องไม่ก่อนเดือนที่คำนวณ ระบบใช้เดือนที่คำนวณเป็นเดือนสุดท้ายแทน</div>
+      </div>
+
       <!-- ยกยอดมา -->
       <div class="section-title" style="margin-top:22px">เงินได้และภาษีที่ผ่านมา (ยกยอดมา)</div>
 
       <div class="field">
-        <label>เงินได้คำนวณภาษียกยอดมา <span class="info" tabindex="0" data-tip="เงินได้ที่คำนวณภาษีจากเดือนก่อนหน้ารวมกันไม่รวมเดือนปัจจุบัน">i</span></label>
+        <label>เงินได้คำนวณภาษียกยอดมา <span class="info" tabindex="0" data-tip="เงินได้ทุกประเภทที่ได้รับแล้วตั้งแต่ต้นปีจนถึงเดือนก่อนหน้า (ไม่รวมเดือนนี้) รวมโบนัสหรือเงินได้ไม่ประจำที่จ่ายไปแล้ว หากเปลี่ยนงานระหว่างปี ให้รวมเงินได้จากนายจ้างเดิมตามหนังสือรับรอง 50 ทวิ ด้วย มิฉะนั้นภาษีจะถูกหักน้อยกว่าจริง">i</span></label>
         <div class="row2">
           <div class="field" style="margin-bottom:0"><label class="hint" style="margin-bottom:4px">40(1)</label>
             <div class="input-money"><input type="text" inputmode="decimal" id="carryInc1" value="0"><span class="unit">บาท</span></div></div>
@@ -376,7 +397,7 @@
       </div>
 
       <div class="field">
-        <label>ภาษีเงินได้ยกยอดมา <span class="info" tabindex="0" data-tip="ภาษีเงินได้จากเดือนก่อนหน้ารวมกันไม่รวมเดือนปัจจุบัน">i</span></label>
+        <label>ภาษีเงินได้ยกยอดมา <span class="info" tabindex="0" data-tip="ภาษีหัก ณ ที่จ่ายที่ถูกหักแล้วตั้งแต่ต้นปีจนถึงเดือนก่อนหน้า (ไม่รวมเดือนนี้) รวมภาษีที่ถูกหักจากนายจ้างเดิมในปีเดียวกัน (ตาม 50 ทวิ) ด้วย">i</span></label>
         <div class="row2">
           <div class="field" style="margin-bottom:0"><label class="hint" style="margin-bottom:4px">40(1)</label>
             <div class="input-money"><input type="text" inputmode="decimal" id="carryTax1" value="0"><span class="unit">บาท</span></div></div>
@@ -389,30 +410,50 @@
       <div class="section-title" style="margin-top:22px">เงินได้พึงประเมิน (ต่อเดือน)</div>
 
       <div class="field">
-        <label>เงินเดือน <span class="info" tabindex="0" data-tip="เงินเดือนตามมาตรา 40(1) กรอกเป็นยอดต่อเดือน ระบบจะคูณด้วยจำนวนเดือนที่เหลือของปีให้อัตโนมัติ">i</span></label>
+        <label>เงินเดือน <span class="info" tabindex="0" data-tip="เงินเดือนตามมาตรา 40(1) ในอัตราปกติต่อเดือน ระบบคูณด้วยจำนวนเดือนตั้งแต่เดือนที่คำนวณถึงเดือนสุดท้ายที่ได้รับเงินเดือน หากเดือนนี้ถูกหักขาดงาน/ลาไม่รับค่าจ้าง ให้กรอกเงินเดือนปกติไว้ที่นี่ แล้วกรอกยอดที่ถูกหักในช่องด้านล่าง">i</span></label>
         <div class="input-money"><input type="text" inputmode="decimal" id="salary" value="0"><span class="unit">บาท</span></div>
       </div>
 
       <div class="field">
-        <label>เงินได้ประจำอื่น ๆ 40(1) <span class="info" tabindex="0" data-tip="เงินได้ประจำตามมาตรา 40(1) ที่ได้รับทุกเดือนเท่ากัน เช่น ค่าเดินทาง ค่าตำแหน่ง ค่าครองชีพ กรอกเป็นยอดต่อเดือน">i</span></label>
+        <label>เงินได้ประจำอื่น ๆ 40(1) <span class="info" tabindex="0" data-tip="เงินได้ 40(1) ที่ได้รับทุกเดือนเท่ากัน เช่น ค่าตำแหน่ง ค่าครองชีพ ค่าเดินทางเหมาจ่าย กรอกเป็นยอดต่อเดือน (ระบบคูณจำนวนเดือนให้) — ถ้ายอดไม่เท่ากันทุกเดือน เช่น OT หรือค่าคอมมิชชั่น ให้กรอกยอดของเดือนนี้ในช่อง “เงินได้ไม่ประจำ 40(1) เดือนนี้” แทน">i</span></label>
         <div class="input-money"><input type="text" inputmode="decimal" id="reg1" value="0"><span class="unit">บาท</span></div>
       </div>
 
       <div class="field">
-        <label>เงินได้ประจำ 40(2) <span class="info" tabindex="0" data-tip="เงินได้ประจำตามมาตรา 40(2) เช่น ค่าจ้างทั่วไป ค่านายหน้า ค่าธรรมเนียมที่รับเป็นประจำ กรอกเป็นยอดต่อเดือน">i</span></label>
+        <label>เงินได้ประจำ 40(2) <span class="info" tabindex="0" data-tip="เงินได้ 40(2) ที่ได้รับทุกเดือนเท่ากัน เช่น ค่าตอบแทนกรรมการ ค่านายหน้าแบบเหมารายเดือน กรอกเป็นยอดต่อเดือน (ระบบคูณจำนวนเดือนให้) — ถ้ายอดไม่เท่ากันทุกเดือน ให้กรอกยอดของเดือนนี้ในช่อง “เงินได้ไม่ประจำ 40(2) เดือนนี้” แทน">i</span></label>
         <div class="input-money"><input type="text" inputmode="decimal" id="reg2" value="0"><span class="unit">บาท</span></div>
       </div>
 
       <div class="row2">
         <div class="field">
-          <label>เงินได้ไม่ประจำ 40(1) <span class="info" tabindex="0" data-tip="เงินได้ 40(1) ที่ได้เป็นครั้งคราว เช่น โบนัส เงินรางวัล ค่าล่วงเวลา กรอกเป็นยอดรวมทั้งปี (ไม่คูณเดือน)">i</span></label>
+          <label>เงินได้ไม่ประจำ 40(1) เดือนนี้ <span class="info" tabindex="0" data-tip="เงินได้ 40(1) ที่จ่ายในเดือนที่คำนวณเท่านั้น เช่น โบนัส เงินรางวัล OT ค่าคอมมิชชั่นที่ไม่เท่ากันทุกเดือน ระบบคิดภาษีของยอดนี้แยก แล้วหักทั้งก้อนในเดือนนี้เดือนเดียว (เดือนถัดไปกลับมาหักเท่าเดิม) — ยอดที่จ่ายไปแล้วในเดือนก่อน ให้รวมไว้ในช่องยกยอดมา">i</span></label>
           <div class="input-money"><input type="text" inputmode="decimal" id="bonus1" value="0"><span class="unit">บาท</span></div>
         </div>
         <div class="field">
-          <label>เงินได้ไม่ประจำ 40(2) <span class="info" tabindex="0" data-tip="เงินได้ 40(2) ที่ได้เป็นครั้งคราว เช่น ค่าคอมมิชชั่นพิเศษ ค่าจ้างงานครั้งเดียว กรอกเป็นยอดรวมทั้งปี (ไม่คูณเดือน)">i</span></label>
+          <label>เงินได้ไม่ประจำ 40(2) เดือนนี้ <span class="info" tabindex="0" data-tip="เงินได้ 40(2) ที่จ่ายในเดือนที่คำนวณเท่านั้น เช่น ค่าคอมมิชชั่นพิเศษ ค่าจ้างงานครั้งเดียว ระบบคิดภาษีของยอดนี้แยก แล้วหักทั้งก้อนในเดือนนี้เดือนเดียว — ยอดที่จ่ายไปแล้วในเดือนก่อน ให้รวมไว้ในช่องยกยอดมา">i</span></label>
           <div class="input-money"><input type="text" inputmode="decimal" id="bonus2" value="0"><span class="unit">บาท</span></div>
         </div>
       </div>
+
+
+      <div class="field">
+        <label>หักขาดงาน/ลาไม่รับค่าจ้าง เดือนนี้ <span class="info" tabindex="0" data-tip="ยอดเงินเดือนที่ถูกหักเฉพาะเดือนนี้ เช่น ขาดงาน ลาไม่รับค่าจ้าง มาสาย ระบบลดเงินได้เฉพาะเดือนนี้ ไม่ประมาณการไปเดือนอื่น ภาษีเดือนนี้จึงลดลงตามจริง และเดือนถัดไปกลับมาเท่าเดิม">i</span></label>
+        <div class="input-money"><input type="text" inputmode="decimal" id="unpaid1" value="0"><span class="unit">บาท</span></div>
+      </div>
+
+      <details class="group" id="sevGroup">
+        <summary><span class="grp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>เงินชดเชยเมื่อออกจากงาน (เดือนนี้)</span><span><span class="sum-amt" id="sumSev">0</span> <span class="chev">▾</span></span></summary>
+        <div class="group-body">
+          <div class="field"><label>เงินชดเชยตามกฎหมายแรงงาน <span class="info" tabindex="0" data-tip="เงินชดเชยที่จ่ายตามกฎหมายคุ้มครองแรงงานเมื่อเลิกจ้าง ได้รับยกเว้นภาษีไม่เกินค่าจ้าง 300 วันสุดท้าย และไม่เกิน 600,000 บาท ส่วนที่เกินต้องเสียภาษี">i</span></label>
+            <div class="input-money"><input type="text" inputmode="decimal" id="severance" value="0"><span class="unit">บาท</span></div></div>
+          <div class="row2">
+            <div class="field"><label>ค่าจ้างเดือนสุดท้าย <span class="info" tabindex="0" data-tip="ค่าจ้างต่อเดือนอัตราสุดท้าย ใช้คำนวณเพดานยกเว้น 300 วัน (ค่าจ้างต่อเดือน ÷ 30 × 300) ถ้าไม่กรอก ระบบใช้ช่องเงินเดือน">i</span></label>
+              <div class="input-money"><input type="text" inputmode="decimal" id="sevWage" value="0"><span class="unit">บาท</span></div></div>
+            <div class="field"><label>อายุงาน <span class="info" tabindex="0" data-tip="จำนวนปีที่ทำงาน (เศษของปีตั้งแต่ 183 วันนับเป็น 1 ปี) ถ้าทำงานตั้งแต่ 5 ปีขึ้นไป ส่วนที่ต้องเสียภาษีแยกคำนวณได้: หักค่าใช้จ่าย 7,000 × จำนวนปี แล้วหักอีก 50% ก่อนคิดภาษีตามขั้นบันได ไม่รวมกับเงินได้อื่น">i</span></label>
+              <div class="input-money count"><input type="text" inputmode="numeric" id="sevYears" value="0"><span class="unit">ปี</span></div></div>
+          </div>
+        </div>
+      </details>
 
       <!-- ค่าลดหย่อน -->
       <div class="section-title" style="margin-top:22px">ค่าลดหย่อน</div>
@@ -448,8 +489,9 @@
       <details class="group">
         <summary><span class="grp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>กลุ่มประกันและการลงทุน</span><span><span class="sum-amt" id="sumInsure">0</span> <span class="chev">▾</span></span></summary>
         <div class="group-body">
-          <div class="field"><label>ประกันสังคม <span class="info" tabindex="0" data-tip="เงินสมทบกองทุนประกันสังคมที่จ่ายจริงในปีภาษี ลดหย่อนได้สูงสุด 10,500 บาท">i</span></label>
-            <div class="input-money"><input type="text" inputmode="decimal" id="sso" value="0"><span class="unit">บาท</span></div></div>
+          <div class="field"><label>ประกันสังคม <span class="info" tabindex="0" data-tip="กรอกเป็นยอดทั้งปี (ไม่ใช่ยอดรายเดือน) = เงินสมทบที่จ่ายแล้วตั้งแต่ต้นปี + ที่จะจ่ายถึงเดือนสุดท้าย ปกติไม่เกิน 875 บาท/เดือน × 12 = 10,500 บาท ซึ่งเป็นเพดานลดหย่อน">i</span></label>
+            <div class="input-money"><input type="text" inputmode="decimal" id="sso" value="0"><span class="unit">บาท</span></div>
+            <div class="input-warn hide" id="ssoWarn">ยอดนี้ดูเหมือนเป็นยอดรายเดือน ช่องนี้ต้องกรอกยอดทั้งปี เช่น 875 × 12 = 10,500 บาท</div></div>
           <div class="field"><label>ประกันชีวิต + ประกันสะสมทรัพย์ <span class="info" tabindex="0" data-tip="เบี้ยประกันชีวิต/สะสมทรัพย์ กรมธรรม์คุ้มครองตั้งแต่ 10 ปีขึ้นไป ลดหย่อนตามจ่ายจริงไม่เกิน 100,000 บาท (นับรวมกับประกันสุขภาพตนเอง)">i</span></label>
             <div class="input-money"><input type="text" inputmode="decimal" id="lifeins" value="0"><span class="unit">บาท</span></div></div>
           <div class="row2">
@@ -465,9 +507,9 @@
               <div class="input-money"><input type="text" inputmode="decimal" id="pension" value="0"><span class="unit">บาท</span></div></div>
           </div>
           <div class="row2">
-            <div class="field"><label>กองทุนสำรองเลี้ยงชีพ <span class="info" tabindex="0" data-tip="เงินสะสมเข้ากองทุนสำรองเลี้ยงชีพ (PVD) ไม่เกิน 15% ของค่าจ้าง สูงสุด 500,000 บาท (รวมกลุ่มเกษียณ)">i</span></label>
+            <div class="field"><label>กองทุนสำรองเลี้ยงชีพ <span class="info" tabindex="0" data-tip="เงินสะสมเข้ากองทุนสำรองเลี้ยงชีพ (PVD) ไม่เกิน 15% ของค่าจ้าง (เงินเดือนและเงินได้ประจำ 40(1) ไม่รวมโบนัส) สูงสุด 500,000 บาท (รวมกลุ่มเกษียณ)">i</span></label>
               <div class="input-money"><input type="text" inputmode="decimal" id="pvd" value="0"><span class="unit">บาท</span></div></div>
-            <div class="field"><label>กบข./กองทุนครูเอกชน <span class="info" tabindex="0" data-tip="เงินสะสม กบข. หรือกองทุนสงเคราะห์ครูโรงเรียนเอกชน สูงสุด 500,000 บาท (รวมกลุ่มเกษียณ)">i</span></label>
+            <div class="field"><label>กบข./กองทุนครูเอกชน <span class="info" tabindex="0" data-tip="เงินสะสม กบข. หรือกองทุนสงเคราะห์ครูโรงเรียนเอกชน ไม่เกิน 15% ของค่าจ้าง สูงสุด 500,000 บาท (รวมกลุ่มเกษียณ)">i</span></label>
               <div class="input-money"><input type="text" inputmode="decimal" id="gpf" value="0"><span class="unit">บาท</span></div></div>
           </div>
           <div class="row2">
@@ -477,13 +519,13 @@
               <div class="input-money"><input type="text" inputmode="decimal" id="nsf" value="0"><span class="unit">บาท</span></div></div>
           </div>
           <div class="row2">
-            <div class="field"><label>ThaiESG <span class="info" tabindex="0" data-tip="ค่าซื้อกองทุนรวมไทยเพื่อความยั่งยืน (Thai ESG) ไม่เกิน 30% ของเงินได้ สูงสุด 300,000 บาท ถือครองอย่างน้อย 5 ปี (แยกจากกลุ่มเกษียณ)">i</span></label>
+            <div class="field"><label>ThaiESG <span class="info" tabindex="0" data-tip="ค่าซื้อกองทุนรวมไทยเพื่อความยั่งยืน (Thai ESG) ปีภาษี 2569 ใช้วงเงินร่วมกับ Thai ESGX (ลงทุนใหม่) รวมกันไม่เกิน 30% ของเงินได้ และไม่เกิน 300,000 บาท ถือครองอย่างน้อย 5 ปี (แยกจากกลุ่มเกษียณ)">i</span></label>
               <div class="input-money"><input type="text" inputmode="decimal" id="thaiesg" value="0"><span class="unit">บาท</span></div></div>
-            <div class="field"><label>ThaiESGX (ลงทุนใหม่) <span class="info" tabindex="0" data-tip="เงินลงทุนใหม่ในกองทุน Thai ESGX ไม่เกิน 30% ของเงินได้ สูงสุด 300,000 บาท (มาตรการเฉพาะ)">i</span></label>
+            <div class="field"><label>ThaiESGX (ลงทุนใหม่) <span class="info" tabindex="0" data-tip="เงินลงทุนใหม่ในกองทุน Thai ESGX ปีภาษี 2569 ใช้วงเงินร่วมกับ Thai ESG รวมกันไม่เกิน 30% ของเงินได้ และไม่เกิน 300,000 บาท (ระบบรวมสองช่องให้อัตโนมัติ)">i</span></label>
               <div class="input-money"><input type="text" inputmode="decimal" id="thaiesgx" value="0"><span class="unit">บาท</span></div></div>
           </div>
           <div class="row2">
-            <div class="field"><label>ThaiESGX จาก LTF <span class="info" tabindex="0" data-tip="ส่วนที่สับเปลี่ยนจากกองทุน LTF เดิมมายัง Thai ESGX เฉพาะส่วนที่เกิน 300,000 บาท ลดหย่อนได้ปีละไม่เกิน 50,000 บาท">i</span></label>
+            <div class="field"><label>ThaiESGX จาก LTF <span class="info" tabindex="0" data-tip="ส่วนที่สับเปลี่ยนจาก LTF มายัง Thai ESGX ในปี 2568 ที่เกิน 300,000 บาท ทยอยลดหย่อนได้ปีละไม่เกิน 50,000 บาท (ปี 2569–2572) แยกจากวงเงิน Thai ESG">i</span></label>
               <div class="input-money"><input type="text" inputmode="decimal" id="thaiesgxltf" value="0"><span class="unit">บาท</span></div></div>
             <div class="field"><label>วิสาหกิจเพื่อสังคม <span class="info" tabindex="0" data-tip="เงินลงทุนในวิสาหกิจเพื่อสังคม (Social Enterprise) ลดหย่อนตามจ่ายจริงไม่เกิน 100,000 บาท">i</span></label>
               <div class="input-money"><input type="text" inputmode="decimal" id="se" value="0"><span class="unit">บาท</span></div></div>
@@ -501,9 +543,9 @@
           <div class="field"><label>ดอกเบี้ยกู้ยืมเพื่อที่อยู่อาศัย <span class="info" tabindex="0" data-tip="ดอกเบี้ยเงินกู้ยืมเพื่อซื้อ เช่าซื้อ หรือสร้างที่อยู่อาศัย ลดหย่อนตามจ่ายจริงไม่เกิน 100,000 บาท">i</span></label>
             <div class="input-money"><input type="text" inputmode="decimal" id="homeloan" value="0"><span class="unit">บาท</span></div></div>
           <div class="row2">
-            <div class="field"><label>ติดตั้งโซลาร์เซลล์ <span class="info" tabindex="0" data-tip="ค่าติดตั้งระบบโซลาร์เซลล์สำหรับที่อยู่อาศัย ตามมาตรการกระตุ้นเศรษฐกิจ ลดหย่อนตามจ่ายจริงไม่เกิน 200,000 บาท">i</span></label>
+            <div class="field"><label>ติดตั้งโซลาร์เซลล์ <span class="info" tabindex="0" data-tip="ค่าติดตั้งโซลาร์เซลล์บนหลังคาบ้าน (On-grid ไม่เกิน 10 kWp) ตามจ่ายจริงไม่เกิน 200,000 บาท ต้องมีใบกำกับภาษีอิเล็กทรอนิกส์ (e-Tax Invoice) ได้รับอนุญาตเชื่อมต่อการไฟฟ้า และชื่อผู้ใช้สิทธิตรงกับเจ้าของมิเตอร์ — ตรวจสอบช่วงวันที่มาตรการกับกรมสรรพากรก่อนใช้สิทธิ">i</span></label>
               <div class="input-money"><input type="text" inputmode="decimal" id="solar" value="0"><span class="unit">บาท</span></div></div>
-            <div class="field"><label>สนับสนุนงานศิลปะ <span class="info" tabindex="0" data-tip="เงินสนับสนุนการจัดงานหรือกิจกรรมด้านศิลปะร่วมสมัย ลดหย่อนตามจ่ายจริงไม่เกิน 100,000 บาท">i</span></label>
+            <div class="field"><label>ซื้องานศิลปะ <span class="info" tabindex="0" data-tip="ค่าซื้องานทัศนศิลป์ (เช่น จิตรกรรม ประติมากรรม) จากศิลปินแห่งชาติ ศิลปาธร หรือศิลปินที่ขึ้นทะเบียนกับกระทรวงวัฒนธรรม หรือผ่านผู้จำหน่าย/ผู้จัดประมูลที่เข้าเงื่อนไข ตามจ่ายจริงไม่เกิน 100,000 บาท — ตรวจสอบช่วงวันที่มาตรการกับกรมสรรพากรก่อนใช้สิทธิ">i</span></label>
               <div class="input-money"><input type="text" inputmode="decimal" id="art" value="0"><span class="unit">บาท</span></div></div>
           </div>
         </div>
@@ -541,7 +583,7 @@
     </div>
 
     <div class="eff-pill">
-      <div class="pill"><div class="pv" id="pillMonth">0</div><div class="pl">ภาษีต่อเดือน (บาท)</div></div>
+      <div class="pill"><div class="pv" id="pillMonth">0</div><div class="pl">ภาษีที่ต้องหักเดือนนี้ (บาท)</div></div>
       <div class="pill"><div class="pv" id="pillNet">0</div><div class="pl">เงินได้สุทธิ (บาท)</div></div>
     </div>
 
@@ -551,6 +593,11 @@
       <div class="rrow refund hide" id="rowRefund"><span>ภาษีชำระไว้เกิน (ขอคืนได้)</span><span class="v" id="rRefund">0</span></div>
     </div>
 
+
+    <div class="result-note hide" id="minTaxNote">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      <span>เงินได้ที่ไม่ใช่ 40(1) ตั้งแต่ 1 ล้านบาท ระบบเทียบภาษีแบบเหมา <b>0.5% ของเงินได้ 40(2)</b> แล้วใช้ยอดที่สูงกว่า</span>
+    </div>
     <div class="result-note hide" id="refundHint">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
       <span id="refundHintText"></span>
@@ -572,7 +619,13 @@
       <div class="rrow minus"><span>หักเงินบริจาค</span><span class="v" id="rDonate">0</span></div>
       <div class="rrow total"><span>เงินได้สุทธิ</span><span class="v" id="rNet">0</span></div>
       <div class="rrow total"><span>ภาษีเงินได้ทั้งปี</span><span class="v" id="rTax">0</span></div>
-      <div class="rrow"><span>ภาษีต่อเดือน <span class="lbl-muted">(÷ <span id="divMonths">12</span> เดือนที่เหลือ)</span></span><span class="v" id="rTaxMonth">0</span></div>
+      <div class="rrow hide" id="rowSevTax"><span>ภาษีเงินชดเชย <span class="lbl-muted">(แยกคำนวณ)</span></span><span class="v" id="rSevTax">0</span></div>
+      <div class="rows-title" style="margin-top:12px">ภาษีหัก ณ ที่จ่ายรายเดือน</div>
+      <div class="rrow"><span>ภาษีจากเงินได้ประจำ <span class="lbl-muted">(÷ <span id="divMonths">12</span> เดือน)</span></span><span class="v" id="rTaxMonth">0</span></div>
+      <div class="rrow hide" id="rowIrreg"><span>ภาษีจากเงินได้ไม่ประจำ <span class="lbl-muted">(หักเดือนนี้เดือนเดียว)</span></span><span class="v" id="rIrreg">0</span></div>
+      <div class="rrow hide" id="rowSevMonth"><span>ภาษีเงินชดเชย <span class="lbl-muted">(หักเดือนนี้)</span></span><span class="v" id="rSevMonth">0</span></div>
+      <div class="rrow key"><span>ภาษีที่ต้องหักเดือนนี้</span><span class="v" id="rThisMonth">0</span></div>
+      <div class="rrow hide" id="rowNext"><span>เดือนถัดไป <span class="lbl-muted">(ประมาณการ ถ้าไม่มีเงินได้ไม่ประจำ)</span></span><span class="v" id="rNextMonth">0</span></div>
     </div>
 
     <div class="result-tabs-wrap">
@@ -698,23 +751,45 @@ function taxFromNet(net){
 }
 
 /* ---------- main calc ---------- */
-function calc(){
-  // months to project forward = remaining months of the year incl. current
+function calc(opts){
+  opts = opts || {};
+  const noIrr = !!opts.noIrregular;   // true = ไม่รวมเงินได้ไม่ประจำของเดือนนี้ (ใช้หาภาษีเงินได้ประจำ)
+  // months to project = calc month .. last salary month (incl. both)
   const calcMonth = parseInt($('calcMonth').value)||1;
-  const months = 13 - calcMonth;
+  const lastMonthRaw = parseInt(($('lastMonth')||{}).value)||12;
+  const lastMonth = Math.max(calcMonth, Math.min(12, lastMonthRaw));
+  const months = lastMonth - calcMonth + 1;
   // raw monthly inputs
   const salary = num('salary');
   const reg1   = num('reg1');
   const reg2   = num('reg2');
-  const bonus1 = num('bonus1');
-  const bonus2 = num('bonus2');
+  const bonus1 = noIrr ? 0 : num('bonus1');
+  const bonus2 = noIrr ? 0 : num('bonus2');
+  const unpaid1 = noIrr ? 0 : Math.min(num('unpaid1'), salary + reg1);   // หักเฉพาะเดือนนี้
+
+  // severance (เงินชดเชยตามกฎหมายแรงงาน)
+  const sevAmt   = num('severance');
+  const sevWage  = num('sevWage') || (salary + reg1);
+  const sevYears = cnt('sevYears');
+  const sevExempt  = Math.min(sevAmt, sevWage/30*300, 600000);
+  const sevTaxable = Math.max(0, sevAmt - sevExempt);
+  const sevSeparate = sevTaxable > 0 && sevYears >= 5;
+  let sevSepTax = 0, sevSepNet = 0;
+  if(sevSeparate){
+    const afterYears = Math.max(0, sevTaxable - Math.min(7000*sevYears, sevTaxable));
+    sevSepNet = afterYears*0.5;
+    sevSepTax = taxFromNet(sevSepNet).tax;
+  }
+  // < 5 ปี: ส่วนที่ต้องเสียภาษีรวมกับเงินได้อื่นในเดือนนี้ (ถือเป็นเงินได้ไม่ประจำ)
+  const sevInMain = (!sevSeparate && !noIrr) ? sevTaxable : 0;
   // carried forward from previous months
   const carryInc1 = num('carryInc1');
   const carryInc2 = num('carryInc2');
   const carryTax  = num('carryTax1') + num('carryTax2');
 
   // annualize: recurring monthly *12 + one-time + carried-forward income
-  const income1 = (salary + reg1)*months + bonus1 + carryInc1;   // 40(1)
+  const wages1  = Math.max(0, (salary + reg1)*months - unpaid1) + carryInc1;  // ค่าจ้าง (ฐาน PVD/กบข.)
+  const income1 = Math.max(0, (salary + reg1)*months - unpaid1) + bonus1 + sevInMain + carryInc1;   // 40(1)
   const income2 = (reg2)*months + bonus2 + carryInc2;            // 40(2)
   const gross = income1 + income2;
 
@@ -741,15 +816,17 @@ function calc(){
 
   // retirement group: each fund also limited by % of assessable income, then group cap 500,000
   const pension = Math.min(num('pension'),200000, gross*0.15);  // ประกันบำนาญ ≤ 15%
-  const pvd = Math.min(num('pvd'),500000, gross*0.15);          // กองทุนสำรองเลี้ยงชีพ ≤ 15% ของค่าจ้าง
-  const gpf = Math.min(num('gpf'),500000, gross*0.15);          // กบข./ครูเอกชน ≤ 15%
+  const pvd = Math.min(num('pvd'),500000, wages1*0.15);         // กองทุนสำรองเลี้ยงชีพ ≤ 15% ของค่าจ้าง
+  const gpf = Math.min(num('gpf'),500000, wages1*0.15);         // กบข./ครูเอกชน ≤ 15% ของค่าจ้าง
   const rmf = Math.min(num('rmf'),500000, gross*0.30);          // RMF ≤ 30%
   const nsf = Math.min(num('nsf'),30000);                       // กอช. เพดานบาทล้วน
   let retire = pension+pvd+gpf+rmf+nsf;
   retire = Math.min(retire,500000);
 
-  const thaiesg = Math.min(num('thaiesg'),300000, gross*0.30);   // ThaiESG ≤ 30%
-  const thaiesgx = Math.min(num('thaiesgx'),300000, gross*0.30); // ThaiESGX ≤ 30%
+  // ปีภาษี 2569: Thai ESG + Thai ESGX (ลงทุนใหม่) ใช้วงเงินร่วมกัน ≤ 30% ของเงินได้ และ ≤ 300,000
+  const esgCap = Math.min(300000, gross*0.30);
+  const thaiesg = Math.min(num('thaiesg'), esgCap);
+  const thaiesgx = Math.min(num('thaiesgx'), Math.max(0, esgCap - thaiesg));
   const thaiesgxltf = Math.min(num('thaiesgxltf'),50000);
   const se = Math.min(num('se'),100000);
 
@@ -779,23 +856,39 @@ function calc(){
 
   const net = Math.max(0, afterDeduct - donateTotal);
 
-  const {tax,parts} = taxFromNet(net);
+  const res1 = taxFromNet(net);
+  const parts = res1.parts;
+  let tax = res1.tax;
+  // ภาษีวิธีที่ 2: เงินได้ที่ไม่ใช่ 40(1) ตั้งแต่ 1,000,000 → 0.5% (ถ้า ≤ 5,000 ได้รับยกเว้น) ใช้ยอดที่สูงกว่า
+  let minApplied = false, minTax = 0;
+  if(income2 >= 1000000){
+    minTax = income2*0.005;
+    if(minTax > 5000 && minTax > tax){ tax = minTax; minApplied = true; }
+  }
 
   // proportional 40(1)/40(2) split
   const p1 = gross>0 ? income1/gross : 0;
   const tax1 = tax*p1, tax2 = tax*(1-p1);
 
   // refund only from ACTUAL tax already withheld (ภาษีเงินได้ยกยอดมา)
-  const remain  = Math.max(0, tax - carryTax);
-  const refund  = Math.max(0, carryTax - tax);
+  const totalTax = tax + sevSepTax;
+  const remain  = Math.max(0, totalTax - carryTax);
+  const refund  = Math.max(0, carryTax - totalTax);
 
-  return {months,income1,income2,gross,expense,deductTotal,donateTotal,net,tax,parts,
-          familySum,insureSum,econSum,tax1,tax2,afterDeduct,carryTax,remain,refund};
+  return {months,calcMonth,lastMonth,lastMonthRaw,income1,income2,gross,expense,deductTotal,donateTotal,net,tax,parts,
+          familySum,insureSum,econSum,tax1,tax2,afterDeduct,carryTax,remain,refund,
+          minApplied,minTax,totalTax,sevAmt,sevExempt,sevTaxable,sevSeparate,sevSepTax,sevSepNet};
 }
 
 /* ---------- render ---------- */
 function render(){
   const r = calc();
+  const b = calc({noIrregular:true});   // ไม่รวมเงินได้ไม่ประจำเดือนนี้
+  $('sumSev').textContent = fmt(r.sevAmt);
+  $('lastMonthWarn').classList.toggle('hide', r.lastMonthRaw >= r.calcMonth);
+  const ssoV = num('sso');
+  $('ssoWarn').classList.toggle('hide', !(ssoV>0 && ssoV<=875 && r.months+r.calcMonth-1>1));
+  $('minTaxNote').classList.toggle('hide', !r.minApplied);
 
   // group summaries
   $('sumFamily').textContent = fmt(r.familySum);
@@ -810,6 +903,8 @@ function render(){
   $('rDonate').textContent  = neg(r.donateTotal);
   $('rNet').textContent     = fmt(r.net);
   $('rTax').textContent     = fmt(r.tax);
+  $('rowSevTax').classList.toggle('hide', !(r.sevSepTax>0));
+  $('rSevTax').textContent  = fmt(r.sevSepTax);
 
   // refund exists ONLY when actual tax withheld (ยกยอดมา) > ภาษีทั้งปี
   const hasCarry = r.carryTax > 0;
@@ -829,19 +924,31 @@ function render(){
       : 'หากถูกหักภาษี ณ ที่จ่ายไว้แล้วระหว่างปี กรอกยอดในช่อง “ภาษีเงินได้ยกยอดมา” ด้านบน เพื่อคำนวณยอด<b>คงเหลือ</b>หรือ<b>เงินคืน</b>';
   }
 
-  // monthly = remaining tax over remaining months (remain=0 when refunding → no extra to pay)
+  // ภาษีหัก ณ ที่จ่ายรายเดือน
+  //   เงินได้ประจำ: (ภาษีทั้งปีถ้าไม่มีเงินได้ไม่ประจำเดือนนี้ − ภาษียกยอดมา) ÷ จำนวนเดือนที่เหลือ
+  //   เงินได้ไม่ประจำ: ภาษีทั้งปี(รวม) − ภาษีทั้งปี(ไม่รวม) → หักทั้งก้อนเดือนนี้ (ติดลบได้เมื่อหักขาดงาน)
   const mdiv = r.months>0 ? r.months : 1;
-  const monthly = r.remain / mdiv;
+  const regularMonthly = Math.max(0, b.tax - r.carryTax) / mdiv;
+  const irregDelta = r.tax - b.tax;
+  const thisMonth = Math.min(r.remain, Math.max(0, regularMonthly + irregDelta) + r.sevSepTax);
+  const nextMonthly = r.months>1 ? Math.max(0, r.remain - thisMonth) / (r.months-1) : 0;
   $('divMonths').textContent = r.months;
-  $('rTaxMonth').textContent = fmt(monthly);
+  $('rTaxMonth').textContent = fmt(regularMonthly);
+  $('rowIrreg').classList.toggle('hide', Math.abs(irregDelta) < 0.005);
+  $('rIrreg').textContent = (irregDelta<0?'-':'')+fmt(Math.abs(irregDelta));
+  $('rowSevMonth').classList.toggle('hide', !(r.sevSepTax>0));
+  $('rSevMonth').textContent = fmt(r.sevSepTax);
+  $('rThisMonth').textContent = fmt(thisMonth);
+  $('rowNext').classList.toggle('hide', !(r.months>1));
+  $('rNextMonth').textContent = fmt(nextMonthly);
 
   $('pillNet').textContent = fmt(r.net);
-  $('pillMonth').textContent = fmt(monthly);
+  $('pillMonth').textContent = fmt(thisMonth);
   // dynamic hero label + value
   let heroLbl, heroVal;
   if(isRefund){ heroLbl='ภาษีชำระไว้เกิน (ขอคืนได้)'; heroVal=r.refund; }
   else if(hasCarry){ heroLbl='ภาษีคงเหลือที่ต้องชำระ'; heroVal=r.remain; }
-  else { heroLbl='ภาษีที่ต้องชำระทั้งปี'; heroVal=r.tax; }
+  else { heroLbl='ภาษีที่ต้องชำระทั้งปี'; heroVal=r.totalTax; }
   $('resLbl').textContent = heroLbl;
   $('resBig').textContent = fmt(heroVal);
 
@@ -896,6 +1003,7 @@ function attach(){
     inp.addEventListener('focus',()=>{ inp.select(); });
   });
   $('calcMonth').addEventListener('change', render);
+  $('lastMonth').addEventListener('change', render);
 }
 
 /* ---------- tooltips ---------- */
@@ -951,6 +1059,7 @@ function saveState(){
     const data={};
     document.querySelectorAll('input[type="text"]').forEach(inp=>{ if(inp.id) data[inp.id]=inp.value; });
     data.calcMonth = $('calcMonth').value;
+    data.lastMonth = $('lastMonth').value;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   }catch(e){}
 }
@@ -969,6 +1078,7 @@ function clearAll(){
     inp.value = (inp.id==='self') ? '60000' : '0';
   });
   $('calcMonth').value = '1';
+  $('lastMonth').value = '12';
   formatInputsInit();
   render();
 }
@@ -1185,15 +1295,15 @@ render();
   let LLM_ENDPOINT = '';
   window.setTaxChatEndpoint = u => { LLM_ENDPOINT = u || ''; };
   const HISTORY=[];
-  const COUNT_FIELDS=['spouse','child','child2','disabled','father','mother'];
-  const VAL_IDS=['salary','reg1','reg2','bonus1','bonus2','carryInc1','carryInc2','carryTax1','carryTax2','spouse','child','child2','disabled','father','mother','maternity','sso','lifeins','healthins','parenthealth','spouseins','pension','pvd','gpf','rmf','nsf','thaiesg','thaiesgx','thaiesgxltf','se','homeloan','solar','art','schoolDonate','eduDonate','genDonate','partyDonate','calcMonth'];
+  const COUNT_FIELDS=['spouse','child','child2','disabled','father','mother','sevYears'];
+  const VAL_IDS=['salary','reg1','reg2','bonus1','bonus2','carryInc1','carryInc2','carryTax1','carryTax2','spouse','child','child2','disabled','father','mother','maternity','sso','lifeins','healthins','parenthealth','spouseins','pension','pvd','gpf','rmf','nsf','thaiesg','thaiesgx','thaiesgxltf','se','homeloan','solar','art','schoolDonate','eduDonate','genDonate','partyDonate','calcMonth','lastMonth','unpaid1','severance','sevWage','sevYears'];
   function currentValues(){const o={};VAL_IDS.forEach(id=>{const el=$(id);if(el)o[id]=el.value.replace(/,/g,'');});return o;}
   function currentResult(){const g=id=>{const e=$(id);return e?e.textContent:'';};return {
     สถานะ:g('resLbl'), ยอด:g('resBig'), เงินได้รวม:g('rGross'), หักค่าใช้จ่าย:g('rExpense'),
     หักลดหย่อน:g('rDeduct'), หักบริจาค:g('rDonate'), เงินได้สุทธิ:g('rNet'),
-    ภาษีทั้งปี:g('rTax'), ภาษีต่อเดือน:g('rTaxMonth') };}
+    ภาษีทั้งปี:g('rTax'), ภาษีเงินได้ประจำต่อเดือน:g('rTaxMonth'), ภาษีที่ต้องหักเดือนนี้:g('rThisMonth') };}
   function applyFill(fill){const done=[];for(const k in (fill||{})){const v=Number(fill[k]);if(isNaN(v))continue;
-    if(k==='calcMonth'){const el=$(k);if(el){el.value=String(Math.min(12,Math.max(1,Math.round(v))));done.push('เดือนที่คำนวณ');}}
+    if(k==='calcMonth'||k==='lastMonth'){const el=$(k);if(el){el.value=String(Math.min(12,Math.max(1,Math.round(v))));done.push(k==='calcMonth'?'เดือนที่คำนวณ':'เดือนสุดท้ายที่ได้รับเงินเดือน');}}
     else if(COUNT_FIELDS.includes(k)){setCount(k,v);done.push(k+'='+Math.round(v));}
     else{setMoney(k,v);done.push(k+'='+Number(v).toLocaleString('th-TH'));}}
   return done;}
@@ -1202,13 +1312,15 @@ render();
   const NZ=[['salary','เงินเดือน'],['reg1','ประจำ 40(1)'],['reg2','ประจำ 40(2)'],['bonus1','โบนัส'],['bonus2','ไม่ประจำ 40(2)'],['carryInc1','เงินได้ยกยอด'],['carryTax1','ภาษีหักไว้แล้ว'],['spouse','คู่สมรส',1],['child','บุตร',1],['child2','บุตรคนที่2+',1],['father','บิดา',1],['mother','มารดา',1],['disabled','อุปการะคนพิการ',1],['maternity','ฝากครรภ์/คลอด'],['sso','ประกันสังคม'],['lifeins','ประกันชีวิต'],['healthins','ประกันสุขภาพ'],['parenthealth','สุขภาพพ่อแม่'],['spouseins','ประกันคู่สมรส'],['pension','บำนาญ'],['pvd','กองทุนสำรองฯ'],['gpf','กบข.'],['rmf','RMF'],['nsf','กอช.'],['thaiesg','ThaiESG'],['thaiesgx','ThaiESGX'],['se','วิสาหกิจเพื่อสังคม'],['homeloan','ดอกเบี้ยบ้าน'],['solar','โซลาร์เซลล์'],['art','งานศิลปะ'],['schoolDonate','บริจาคการศึกษา'],['eduDonate','บริจาคกีฬา/รพ.รัฐ'],['genDonate','บริจาคทั่วไป'],['partyDonate','บริจาคพรรค']];
   const gv=id=>{const e=$(id);return e?(parseFloat((e.value||'0').replace(/,/g,''))||0):0;};
   function nonZero(){return NZ.filter(a=>gv(a[0])>0).map(a=>a[1]+' '+gv(a[0]).toLocaleString('th-TH')+(a[2]?' คน':''));}
-  function resultLine(){return '<b>'+$('resLbl').textContent+' '+$('resBig').textContent+' บาท</b> · ต่อเดือน '+$('rTaxMonth').textContent+' บาท';}
+  function resultLine(){return '<b>'+$('resLbl').textContent+' '+$('resBig').textContent+' บาท</b> · หักเดือนนี้ '+$('rThisMonth').textContent+' บาท';}
   function summaryText(){render();return 'สรุปการคำนวณให้ค่ะ 📋<br>• เงินได้รวม '+$('rGross').textContent+' บาท<br>• หักค่าใช้จ่าย '+$('rExpense').textContent+'<br>• หักลดหย่อน '+$('rDeduct').textContent+'<br>• หักบริจาค '+$('rDonate').textContent+'<br>• เงินได้สุทธิ '+$('rNet').textContent+' บาท<br>'+resultLine();}
   function suggestChips(){const c=[];if(gv('salary')===0&&gv('reg2')===0)c.push('เงินเดือน 40000');if(gv('sso')===0)c.push('ประกันสังคม 9000');if(gv('lifeins')===0)c.push('ประกันชีวิต 100000');if(gv('rmf')===0)c.push('ซื้อ RMF 100000');c.push('สรุปผลให้หน่อย');return c.slice(0,4);}
   let ssoLocked=false; // true = ผู้ใช้กำหนด/ปิดประกันสังคมเอง → ไม่คำนวณอัตโนมัติทับ
   function autoSSO(){ const wage=gv('salary')+gv('reg1'); if(wage<=0) return 0;
     const base=Math.min(Math.max(wage,1650),17500); const monthly=Math.round(base*0.05);
-    const months=13-(parseInt($('calcMonth').value)||1); return monthly*months; }
+    const cm=parseInt($('calcMonth').value)||1, lm=Math.max(cm,parseInt($('lastMonth').value)||12);
+    const prior = gv('carryInc1')>0 ? cm-1 : 0;   // เดือนก่อนหน้าที่มีเงินได้ยกยอดมา ถือว่าจ่ายประกันสังคมแล้ว
+    return Math.min(10500, monthly*(lm-cm+1+prior)); }
   function softReset(){document.querySelectorAll('input[type="text"]').forEach(inp=>{inp.value=(inp.id==='self')?'60000':'0';});$('calcMonth').value='1';ssoLocked=false;formatInputsInit();render();}
   function handleRemove(msg){
     const rm=/(ลบ|ไม่เอา|ยกเลิก|เอาออก|ตัดออก)/.test(msg) || /(เอา|ตัด)[\s\S]{0,25}ออก/.test(msg) || (/ไม่มี/.test(msg) && !/ไม่มี(รายได้|เงินได้|เอกสาร)/.test(msg));
