@@ -426,7 +426,7 @@
 
       <div class="row2">
         <div class="field">
-          <label>เงินได้ไม่ประจำ 40(1) เดือนนี้ <span class="info" tabindex="0" data-tip="เงินได้ 40(1) ที่จ่ายในเดือนที่คำนวณเท่านั้น เช่น โบนัส เงินรางวัล OT ค่าคอมมิชชั่นที่ไม่เท่ากันทุกเดือน ระบบคิดภาษีของยอดนี้แยก แล้วหักทั้งก้อนในเดือนนี้เดือนเดียว (เดือนถัดไปกลับมาหักเท่าเดิม) — ยอดที่จ่ายไปแล้วในเดือนก่อน ให้รวมไว้ในช่องยกยอดมา">i</span></label>
+          <label>เงินได้ไม่ประจำ 40(1) เดือนนี้ <span class="info" tabindex="0" data-tip="เงินได้ 40(1) ที่จ่ายในเดือนที่คำนวณเท่านั้น เช่น โบนัส เงินรางวัล OT ค่าคอมมิชชั่นที่ไม่เท่ากันทุกเดือน ระบบคิดภาษีของยอดนี้แยก แล้วหักทั้งก้อนในเดือนนี้เดือนเดียว (เดือนถัดไปกลับมาหักเท่าเดิม) — ยอดที่จ่ายไปแล้วในเดือนก่อน ให้รวมไว้ในช่องยกยอดมา — กรณีเงินชดเชยเลิกจ้างตามกฎหมายแรงงาน ให้กรอกเฉพาะส่วนที่เกินจากที่ได้รับยกเว้น (ยกเว้นไม่เกินค่าจ้าง 300 วันสุดท้าย และไม่เกิน 600,000 บาท)">i</span></label>
           <div class="input-money"><input type="text" inputmode="decimal" id="bonus1" value="0"><span class="unit">บาท</span></div>
         </div>
         <div class="field">
@@ -441,19 +441,6 @@
         <div class="input-money"><input type="text" inputmode="decimal" id="unpaid1" value="0"><span class="unit">บาท</span></div>
       </div>
 
-      <details class="group" id="sevGroup">
-        <summary><span class="grp-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>เงินชดเชยเมื่อออกจากงาน (เดือนนี้)</span><span><span class="sum-amt" id="sumSev">0</span> <span class="chev">▾</span></span></summary>
-        <div class="group-body">
-          <div class="field"><label>เงินชดเชยตามกฎหมายแรงงาน <span class="info" tabindex="0" data-tip="เงินชดเชยที่จ่ายตามกฎหมายคุ้มครองแรงงานเมื่อเลิกจ้าง ได้รับยกเว้นภาษีไม่เกินค่าจ้าง 300 วันสุดท้าย และไม่เกิน 600,000 บาท ส่วนที่เกินต้องเสียภาษี">i</span></label>
-            <div class="input-money"><input type="text" inputmode="decimal" id="severance" value="0"><span class="unit">บาท</span></div></div>
-          <div class="row2">
-            <div class="field"><label>ค่าจ้างเดือนสุดท้าย <span class="info" tabindex="0" data-tip="ค่าจ้างต่อเดือนอัตราสุดท้าย ใช้คำนวณเพดานยกเว้น 300 วัน (ค่าจ้างต่อเดือน ÷ 30 × 300) ถ้าไม่กรอก ระบบใช้ช่องเงินเดือน">i</span></label>
-              <div class="input-money"><input type="text" inputmode="decimal" id="sevWage" value="0"><span class="unit">บาท</span></div></div>
-            <div class="field"><label>อายุงาน <span class="info" tabindex="0" data-tip="จำนวนปีที่ทำงาน (เศษของปีตั้งแต่ 183 วันนับเป็น 1 ปี) ถ้าทำงานตั้งแต่ 5 ปีขึ้นไป ส่วนที่ต้องเสียภาษีแยกคำนวณได้: หักค่าใช้จ่าย 7,000 × จำนวนปี แล้วหักอีก 50% ก่อนคิดภาษีตามขั้นบันได ไม่รวมกับเงินได้อื่น">i</span></label>
-              <div class="input-money count"><input type="text" inputmode="numeric" id="sevYears" value="0"><span class="unit">ปี</span></div></div>
-          </div>
-        </div>
-      </details>
 
       <!-- ค่าลดหย่อน -->
       <div class="section-title" style="margin-top:22px">ค่าลดหย่อน</div>
@@ -619,11 +606,9 @@
       <div class="rrow minus"><span>หักเงินบริจาค</span><span class="v" id="rDonate">0</span></div>
       <div class="rrow total"><span>เงินได้สุทธิ</span><span class="v" id="rNet">0</span></div>
       <div class="rrow total"><span>ภาษีเงินได้ทั้งปี</span><span class="v" id="rTax">0</span></div>
-      <div class="rrow hide" id="rowSevTax"><span>ภาษีเงินชดเชย <span class="lbl-muted">(แยกคำนวณ)</span></span><span class="v" id="rSevTax">0</span></div>
       <div class="rows-title" style="margin-top:12px">ภาษีหัก ณ ที่จ่ายรายเดือน</div>
       <div class="rrow"><span>ภาษีจากเงินได้ประจำ <span class="lbl-muted">(÷ <span id="divMonths">12</span> เดือน)</span></span><span class="v" id="rTaxMonth">0</span></div>
       <div class="rrow hide" id="rowIrreg"><span>ภาษีจากเงินได้ไม่ประจำ <span class="lbl-muted">(หักเดือนนี้เดือนเดียว)</span></span><span class="v" id="rIrreg">0</span></div>
-      <div class="rrow hide" id="rowSevMonth"><span>ภาษีเงินชดเชย <span class="lbl-muted">(หักเดือนนี้)</span></span><span class="v" id="rSevMonth">0</span></div>
       <div class="rrow key"><span>ภาษีที่ต้องหักเดือนนี้</span><span class="v" id="rThisMonth">0</span></div>
       <div class="rrow hide" id="rowNext"><span>เดือนถัดไป <span class="lbl-muted">(ประมาณการ ถ้าไม่มีเงินได้ไม่ประจำ)</span></span><span class="v" id="rNextMonth">0</span></div>
     </div>
@@ -767,21 +752,6 @@ function calc(opts){
   const bonus2 = noIrr ? 0 : num('bonus2');
   const unpaid1 = noIrr ? 0 : Math.min(num('unpaid1'), salary + reg1);   // หักเฉพาะเดือนนี้
 
-  // severance (เงินชดเชยตามกฎหมายแรงงาน)
-  const sevAmt   = num('severance');
-  const sevWage  = num('sevWage') || (salary + reg1);
-  const sevYears = cnt('sevYears');
-  const sevExempt  = Math.min(sevAmt, sevWage/30*300, 600000);
-  const sevTaxable = Math.max(0, sevAmt - sevExempt);
-  const sevSeparate = sevTaxable > 0 && sevYears >= 5;
-  let sevSepTax = 0, sevSepNet = 0;
-  if(sevSeparate){
-    const afterYears = Math.max(0, sevTaxable - Math.min(7000*sevYears, sevTaxable));
-    sevSepNet = afterYears*0.5;
-    sevSepTax = taxFromNet(sevSepNet).tax;
-  }
-  // < 5 ปี: ส่วนที่ต้องเสียภาษีรวมกับเงินได้อื่นในเดือนนี้ (ถือเป็นเงินได้ไม่ประจำ)
-  const sevInMain = (!sevSeparate && !noIrr) ? sevTaxable : 0;
   // carried forward from previous months
   const carryInc1 = num('carryInc1');
   const carryInc2 = num('carryInc2');
@@ -789,7 +759,7 @@ function calc(opts){
 
   // annualize: recurring monthly *12 + one-time + carried-forward income
   const wages1  = Math.max(0, (salary + reg1)*months - unpaid1) + carryInc1;  // ค่าจ้าง (ฐาน PVD/กบข.)
-  const income1 = Math.max(0, (salary + reg1)*months - unpaid1) + bonus1 + sevInMain + carryInc1;   // 40(1)
+  const income1 = Math.max(0, (salary + reg1)*months - unpaid1) + bonus1 + carryInc1;   // 40(1)
   const income2 = (reg2)*months + bonus2 + carryInc2;            // 40(2)
   const gross = income1 + income2;
 
@@ -871,20 +841,19 @@ function calc(opts){
   const tax1 = tax*p1, tax2 = tax*(1-p1);
 
   // refund only from ACTUAL tax already withheld (ภาษีเงินได้ยกยอดมา)
-  const totalTax = tax + sevSepTax;
+  const totalTax = tax;
   const remain  = Math.max(0, totalTax - carryTax);
   const refund  = Math.max(0, carryTax - totalTax);
 
   return {months,calcMonth,lastMonth,lastMonthRaw,income1,income2,gross,expense,deductTotal,donateTotal,net,tax,parts,
           familySum,insureSum,econSum,tax1,tax2,afterDeduct,carryTax,remain,refund,
-          minApplied,minTax,totalTax,sevAmt,sevExempt,sevTaxable,sevSeparate,sevSepTax,sevSepNet};
+          minApplied,minTax,totalTax};
 }
 
 /* ---------- render ---------- */
 function render(){
   const r = calc();
   const b = calc({noIrregular:true});   // ไม่รวมเงินได้ไม่ประจำเดือนนี้
-  $('sumSev').textContent = fmt(r.sevAmt);
   $('lastMonthWarn').classList.toggle('hide', r.lastMonthRaw >= r.calcMonth);
   const ssoV = num('sso');
   $('ssoWarn').classList.toggle('hide', !(ssoV>0 && ssoV<=875 && r.months+r.calcMonth-1>1));
@@ -903,8 +872,6 @@ function render(){
   $('rDonate').textContent  = neg(r.donateTotal);
   $('rNet').textContent     = fmt(r.net);
   $('rTax').textContent     = fmt(r.tax);
-  $('rowSevTax').classList.toggle('hide', !(r.sevSepTax>0));
-  $('rSevTax').textContent  = fmt(r.sevSepTax);
 
   // refund exists ONLY when actual tax withheld (ยกยอดมา) > ภาษีทั้งปี
   const hasCarry = r.carryTax > 0;
@@ -930,14 +897,12 @@ function render(){
   const mdiv = r.months>0 ? r.months : 1;
   const regularMonthly = Math.max(0, b.tax - r.carryTax) / mdiv;
   const irregDelta = r.tax - b.tax;
-  const thisMonth = Math.min(r.remain, Math.max(0, regularMonthly + irregDelta) + r.sevSepTax);
+  const thisMonth = Math.min(r.remain, Math.max(0, regularMonthly + irregDelta));
   const nextMonthly = r.months>1 ? Math.max(0, r.remain - thisMonth) / (r.months-1) : 0;
   $('divMonths').textContent = r.months;
   $('rTaxMonth').textContent = fmt(regularMonthly);
   $('rowIrreg').classList.toggle('hide', Math.abs(irregDelta) < 0.005);
   $('rIrreg').textContent = (irregDelta<0?'-':'')+fmt(Math.abs(irregDelta));
-  $('rowSevMonth').classList.toggle('hide', !(r.sevSepTax>0));
-  $('rSevMonth').textContent = fmt(r.sevSepTax);
   $('rThisMonth').textContent = fmt(thisMonth);
   $('rowNext').classList.toggle('hide', !(r.months>1));
   $('rNextMonth').textContent = fmt(nextMonthly);
@@ -1295,8 +1260,8 @@ render();
   let LLM_ENDPOINT = '';
   window.setTaxChatEndpoint = u => { LLM_ENDPOINT = u || ''; };
   const HISTORY=[];
-  const COUNT_FIELDS=['spouse','child','child2','disabled','father','mother','sevYears'];
-  const VAL_IDS=['salary','reg1','reg2','bonus1','bonus2','carryInc1','carryInc2','carryTax1','carryTax2','spouse','child','child2','disabled','father','mother','maternity','sso','lifeins','healthins','parenthealth','spouseins','pension','pvd','gpf','rmf','nsf','thaiesg','thaiesgx','thaiesgxltf','se','homeloan','solar','art','schoolDonate','eduDonate','genDonate','partyDonate','calcMonth','lastMonth','unpaid1','severance','sevWage','sevYears'];
+  const COUNT_FIELDS=['spouse','child','child2','disabled','father','mother'];
+  const VAL_IDS=['salary','reg1','reg2','bonus1','bonus2','carryInc1','carryInc2','carryTax1','carryTax2','spouse','child','child2','disabled','father','mother','maternity','sso','lifeins','healthins','parenthealth','spouseins','pension','pvd','gpf','rmf','nsf','thaiesg','thaiesgx','thaiesgxltf','se','homeloan','solar','art','schoolDonate','eduDonate','genDonate','partyDonate','calcMonth','lastMonth','unpaid1'];
   function currentValues(){const o={};VAL_IDS.forEach(id=>{const el=$(id);if(el)o[id]=el.value.replace(/,/g,'');});return o;}
   function currentResult(){const g=id=>{const e=$(id);return e?e.textContent:'';};return {
     สถานะ:g('resLbl'), ยอด:g('resBig'), เงินได้รวม:g('rGross'), หักค่าใช้จ่าย:g('rExpense'),
