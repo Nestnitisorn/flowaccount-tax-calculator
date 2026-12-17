@@ -410,18 +410,19 @@
       <div class="section-title" style="margin-top:22px">เงินได้พึงประเมิน (ต่อเดือน)</div>
 
       <div class="field">
-        <label>เงินเดือน <span class="info" tabindex="0" data-tip="เงินเดือนตามมาตรา 40(1) ในอัตราปกติต่อเดือน ระบบคูณด้วยจำนวนเดือนตั้งแต่เดือนที่คำนวณถึงเดือนสุดท้ายที่ได้รับเงินเดือน หากเดือนนี้ถูกหักขาดงาน/ลาไม่รับค่าจ้าง ให้กรอกเงินเดือนปกติไว้ที่นี่ แล้วกรอกยอดที่ถูกหักในช่องด้านล่าง">i</span></label>
-        <div class="input-money"><input type="text" inputmode="decimal" id="salary" value="0"><span class="unit">บาท</span></div>
+          <label>เงินเดือน <span class="info" tabindex="0" data-tip="เงินเดือนตามมาตรา 40(1) ในอัตราปกติต่อเดือน ระบบคูณด้วยจำนวนเดือนตั้งแต่เดือนที่คำนวณถึงเดือนสุดท้ายที่ได้รับเงินเดือน หากเดือนนี้ถูกหักขาดงาน/ลาไม่รับค่าจ้าง ให้กรอกเงินเดือนปกติไว้ที่นี่ แล้วกรอกยอดที่ถูกหักในช่องด้านล่าง">i</span></label>
+          <div class="input-money"><input type="text" inputmode="decimal" id="salary" value="0"><span class="unit">บาท</span></div>
       </div>
 
-      <div class="field">
-        <label>เงินได้ประจำอื่น ๆ 40(1) <span class="info" tabindex="0" data-tip="เงินได้ 40(1) ที่ได้รับทุกเดือนเท่ากัน เช่น ค่าตำแหน่ง ค่าครองชีพ ค่าเดินทางเหมาจ่าย กรอกเป็นยอดต่อเดือน (ระบบคูณจำนวนเดือนให้) — ถ้ายอดไม่เท่ากันทุกเดือน เช่น OT หรือค่าคอมมิชชั่น ให้กรอกยอดของเดือนนี้ในช่อง “เงินได้ไม่ประจำ 40(1) เดือนนี้” แทน">i</span></label>
-        <div class="input-money"><input type="text" inputmode="decimal" id="reg1" value="0"><span class="unit">บาท</span></div>
-      </div>
-
-      <div class="field">
-        <label>เงินได้ประจำ 40(2) <span class="info" tabindex="0" data-tip="เงินได้ 40(2) ที่ได้รับทุกเดือนเท่ากัน เช่น ค่าตอบแทนกรรมการ ค่านายหน้าแบบเหมารายเดือน กรอกเป็นยอดต่อเดือน (ระบบคูณจำนวนเดือนให้) — ถ้ายอดไม่เท่ากันทุกเดือน ให้กรอกยอดของเดือนนี้ในช่อง “เงินได้ไม่ประจำ 40(2) เดือนนี้” แทน">i</span></label>
-        <div class="input-money"><input type="text" inputmode="decimal" id="reg2" value="0"><span class="unit">บาท</span></div>
+      <div class="row2">
+        <div class="field">
+          <label>เงินได้ประจำอื่น 40(1) <span class="info" tabindex="0" data-tip="เงินได้ 40(1) ที่ได้รับทุกเดือนเท่ากัน นอกเหนือจากเงินเดือน เช่น ค่าตำแหน่ง ค่าครองชีพ ค่าเดินทางเหมาจ่าย กรอกเป็นยอดต่อเดือน (ระบบคูณจำนวนเดือนให้) — ถ้ายอดไม่เท่ากันทุกเดือน เช่น OT หรือค่าคอมมิชชั่น ให้กรอกยอดของเดือนนี้ในช่อง “เงินได้ไม่ประจำ 40(1) เดือนนี้” แทน">i</span></label>
+          <div class="input-money"><input type="text" inputmode="decimal" id="reg1" value="0"><span class="unit">บาท</span></div>
+        </div>
+        <div class="field">
+          <label>เงินได้ประจำ 40(2) <span class="info" tabindex="0" data-tip="เงินได้ 40(2) ที่ได้รับทุกเดือนเท่ากัน เช่น ค่าตอบแทนกรรมการ ค่านายหน้าแบบเหมารายเดือน กรอกเป็นยอดต่อเดือน (ระบบคูณจำนวนเดือนให้) — ถ้ายอดไม่เท่ากันทุกเดือน ให้กรอกยอดของเดือนนี้ในช่อง “เงินได้ไม่ประจำ 40(2) เดือนนี้” แทน">i</span></label>
+          <div class="input-money"><input type="text" inputmode="decimal" id="reg2" value="0"><span class="unit">บาท</span></div>
+        </div>
       </div>
 
       <div class="row2">
@@ -435,10 +436,33 @@
         </div>
       </div>
 
+      <div class="section-title" style="margin-top:22px">เงินหัก (ลดเงินได้ที่ต้องเสียภาษี)</div>
 
       <div class="field">
-        <label>หักขาดงาน/ลาไม่รับค่าจ้าง เดือนนี้ <span class="info" tabindex="0" data-tip="ยอดเงินเดือนที่ถูกหักเฉพาะเดือนนี้ เช่น ขาดงาน ลาไม่รับค่าจ้าง มาสาย ระบบลดเงินได้เฉพาะเดือนนี้ ไม่ประมาณการไปเดือนอื่น ภาษีเดือนนี้จึงลดลงตามจริง และเดือนถัดไปกลับมาเท่าเดิม">i</span></label>
-        <div class="input-money"><input type="text" inputmode="decimal" id="unpaid1" value="0"><span class="unit">บาท</span></div>
+          <label>หักขาดงาน/ลาไม่รับค่าจ้าง เดือนนี้ <span class="info" tabindex="0" data-tip="ยอดเงินเดือนที่ถูกหักเฉพาะเดือนนี้ เช่น ขาดงาน ลาไม่รับค่าจ้าง มาสาย ระบบลดเงินได้เฉพาะเดือนนี้ ไม่ประมาณการไปเดือนอื่น ภาษีเดือนนี้จึงลดลงตามจริง และเดือนถัดไปกลับมาเท่าเดิม">i</span></label>
+          <div class="input-money"><input type="text" inputmode="decimal" id="unpaid1" value="0"><span class="unit">บาท</span></div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>เงินหักประจำอื่น 40(1) <span class="info" tabindex="0" data-tip="ยอดที่หักออกจากเงินได้ 40(1) ทุกเดือนเท่ากัน และทำให้เงินได้ที่ต้องเสียภาษีลดลง เช่น หักคืนค่าตอบแทนที่จ่ายเกินแบบทยอยผ่อนรายเดือน กรอกเป็นยอดต่อเดือน (ระบบคูณจำนวนเดือนให้) — ไม่ใช่เงินหักที่ไม่ลดภาษี เช่น ผ่อนเงินกู้ หักชดใช้ค่าเสียหาย และไม่ต้องกรอกประกันสังคม/กองทุนสำรองเลี้ยงชีพที่นี่ (กรอกในค่าลดหย่อน)">i</span></label>
+          <div class="input-money"><input type="text" inputmode="decimal" id="dedReg1" value="0"><span class="unit">บาท</span></div>
+        </div>
+        <div class="field">
+          <label>เงินหักประจำอื่น 40(2) <span class="info" tabindex="0" data-tip="ยอดที่หักออกจากเงินได้ 40(2) ทุกเดือนเท่ากัน และทำให้เงินได้ที่ต้องเสียภาษีลดลง เช่น หักคืนค่านายหน้า/ค่าตอบแทนที่จ่ายเกินแบบทยอยรายเดือน กรอกเป็นยอดต่อเดือน (ระบบคูณจำนวนเดือนให้) — ไม่รวมเงินหักที่ไม่ลดภาษี เช่น ผ่อนเงินกู้">i</span></label>
+          <div class="input-money"><input type="text" inputmode="decimal" id="dedReg2" value="0"><span class="unit">บาท</span></div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>เงินหักไม่ประจำอื่น 40(1) เดือนนี้ <span class="info" tabindex="0" data-tip="ยอดที่หักออกจากเงินได้ 40(1) เฉพาะเดือนนี้ และทำให้เงินได้ที่ต้องเสียภาษีลดลง เช่น หักคืนโบนัส/OT/เงินเดือนที่จ่ายเกินในเดือนก่อน ระบบลดภาษีเฉพาะเดือนนี้ เดือนถัดไปกลับมาเท่าเดิม — ขาดงาน/ลาไม่รับค่าจ้างให้กรอกในช่องด้านบน และไม่รวมเงินหักที่ไม่ลดภาษี เช่น ผ่อนเงินกู้ หักชดใช้ค่าเสียหาย">i</span></label>
+          <div class="input-money"><input type="text" inputmode="decimal" id="dedIrr1" value="0"><span class="unit">บาท</span></div>
+        </div>
+        <div class="field">
+          <label>เงินหักไม่ประจำอื่น 40(2) เดือนนี้ <span class="info" tabindex="0" data-tip="ยอดที่หักออกจากเงินได้ 40(2) เฉพาะเดือนนี้ และทำให้เงินได้ที่ต้องเสียภาษีลดลง เช่น หักคืนค่าคอมมิชชั่น/ค่าตอบแทนที่จ่ายเกินในเดือนก่อน ระบบลดภาษีเฉพาะเดือนนี้ เดือนถัดไปกลับมาเท่าเดิม — ไม่รวมเงินหักที่ไม่ลดภาษี เช่น ผ่อนเงินกู้">i</span></label>
+          <div class="input-money"><input type="text" inputmode="decimal" id="dedIrr2" value="0"><span class="unit">บาท</span></div>
+        </div>
       </div>
 
 
@@ -750,7 +774,17 @@ function calc(opts){
   const reg2   = num('reg2');
   const bonus1 = noIrr ? 0 : num('bonus1');
   const bonus2 = noIrr ? 0 : num('bonus2');
-  const unpaid1 = noIrr ? 0 : Math.min(num('unpaid1'), salary + reg1);   // หักเฉพาะเดือนนี้
+  const unpaid1 = noIrr ? 0 : num('unpaid1');   // หักขาดงาน/ลาไม่รับค่าจ้าง เฉพาะเดือนนี้
+  const dedReg1 = num('dedReg1');                // เงินหักประจำ 40(1) ต่อเดือน
+  const dedReg2 = num('dedReg2');                // เงินหักประจำ 40(2) ต่อเดือน
+  const dedIrr1 = noIrr ? 0 : num('dedIrr1');    // เงินหักไม่ประจำ 40(1) เฉพาะเดือนนี้
+  const dedIrr2 = noIrr ? 0 : num('dedIrr2');    // เงินหักไม่ประจำ 40(2) เฉพาะเดือนนี้
+  // เงินได้ประจำสุทธิต่อเดือน (ไม่ติดลบ)
+  const monthReg1 = Math.max(0, salary + reg1 - dedReg1);
+  const monthReg2 = Math.max(0, reg2 - dedReg2);
+  // เดือนนี้ = เงินได้ประจำ + ไม่ประจำ − เงินหักเดือนนี้ (ไม่ติดลบ) ; เดือนที่เหลือ = เงินได้ประจำสุทธิ
+  const thisMonth1 = Math.max(0, monthReg1 + bonus1 - unpaid1 - dedIrr1);
+  const thisMonth2 = Math.max(0, monthReg2 + bonus2 - dedIrr2);
 
   // carried forward from previous months
   const carryInc1 = num('carryInc1');
@@ -758,9 +792,9 @@ function calc(opts){
   const carryTax  = num('carryTax1') + num('carryTax2');
 
   // annualize: recurring monthly *12 + one-time + carried-forward income
-  const wages1  = Math.max(0, (salary + reg1)*months - unpaid1) + carryInc1;  // ค่าจ้าง (ฐาน PVD/กบข.)
-  const income1 = Math.max(0, (salary + reg1)*months - unpaid1) + bonus1 + carryInc1;   // 40(1)
-  const income2 = (reg2)*months + bonus2 + carryInc2;            // 40(2)
+  const wages1  = monthReg1*(months-1) + Math.max(0, monthReg1 - unpaid1) + carryInc1;  // ค่าจ้าง (ฐาน PVD/กบข. ไม่รวมโบนัส)
+  const income1 = monthReg1*(months-1) + thisMonth1 + carryInc1;   // 40(1)
+  const income2 = monthReg2*(months-1) + thisMonth2 + carryInc2;   // 40(2)
   const gross = income1 + income2;
 
   // expense deduction 50% capped 100,000 (combined 40(1)+40(2))
@@ -1261,7 +1295,7 @@ render();
   window.setTaxChatEndpoint = u => { LLM_ENDPOINT = u || ''; };
   const HISTORY=[];
   const COUNT_FIELDS=['spouse','child','child2','disabled','father','mother'];
-  const VAL_IDS=['salary','reg1','reg2','bonus1','bonus2','carryInc1','carryInc2','carryTax1','carryTax2','spouse','child','child2','disabled','father','mother','maternity','sso','lifeins','healthins','parenthealth','spouseins','pension','pvd','gpf','rmf','nsf','thaiesg','thaiesgx','thaiesgxltf','se','homeloan','solar','art','schoolDonate','eduDonate','genDonate','partyDonate','calcMonth','lastMonth','unpaid1'];
+  const VAL_IDS=['salary','reg1','reg2','bonus1','bonus2','carryInc1','carryInc2','carryTax1','carryTax2','spouse','child','child2','disabled','father','mother','maternity','sso','lifeins','healthins','parenthealth','spouseins','pension','pvd','gpf','rmf','nsf','thaiesg','thaiesgx','thaiesgxltf','se','homeloan','solar','art','schoolDonate','eduDonate','genDonate','partyDonate','calcMonth','lastMonth','unpaid1','dedReg1','dedReg2','dedIrr1','dedIrr2'];
   function currentValues(){const o={};VAL_IDS.forEach(id=>{const el=$(id);if(el)o[id]=el.value.replace(/,/g,'');});return o;}
   function currentResult(){const g=id=>{const e=$(id);return e?e.textContent:'';};return {
     สถานะ:g('resLbl'), ยอด:g('resBig'), เงินได้รวม:g('rGross'), หักค่าใช้จ่าย:g('rExpense'),
@@ -1274,7 +1308,7 @@ render();
   return done;}
 
   /* ---------- context helpers (ทำให้ rule-based รู้สึกจำเรื่องที่คุยได้) ---------- */
-  const NZ=[['salary','เงินเดือน'],['reg1','ประจำ 40(1)'],['reg2','ประจำ 40(2)'],['bonus1','โบนัส'],['bonus2','ไม่ประจำ 40(2)'],['carryInc1','เงินได้ยกยอด'],['carryTax1','ภาษีหักไว้แล้ว'],['spouse','คู่สมรส',1],['child','บุตร',1],['child2','บุตรคนที่2+',1],['father','บิดา',1],['mother','มารดา',1],['disabled','อุปการะคนพิการ',1],['maternity','ฝากครรภ์/คลอด'],['sso','ประกันสังคม'],['lifeins','ประกันชีวิต'],['healthins','ประกันสุขภาพ'],['parenthealth','สุขภาพพ่อแม่'],['spouseins','ประกันคู่สมรส'],['pension','บำนาญ'],['pvd','กองทุนสำรองฯ'],['gpf','กบข.'],['rmf','RMF'],['nsf','กอช.'],['thaiesg','ThaiESG'],['thaiesgx','ThaiESGX'],['se','วิสาหกิจเพื่อสังคม'],['homeloan','ดอกเบี้ยบ้าน'],['solar','โซลาร์เซลล์'],['art','งานศิลปะ'],['schoolDonate','บริจาคการศึกษา'],['eduDonate','บริจาคกีฬา/รพ.รัฐ'],['genDonate','บริจาคทั่วไป'],['partyDonate','บริจาคพรรค']];
+  const NZ=[['salary','เงินเดือน'],['reg1','ประจำ 40(1)'],['reg2','ประจำ 40(2)'],['bonus1','โบนัส'],['bonus2','ไม่ประจำ 40(2)'],['unpaid1','หักขาดงาน/ลาไม่รับค่าจ้าง'],['dedReg1','หักประจำ 40(1)'],['dedReg2','หักประจำ 40(2)'],['dedIrr1','หักไม่ประจำ 40(1)'],['dedIrr2','หักไม่ประจำ 40(2)'],['carryInc1','เงินได้ยกยอด'],['carryTax1','ภาษีหักไว้แล้ว'],['spouse','คู่สมรส',1],['child','บุตร',1],['child2','บุตรคนที่2+',1],['father','บิดา',1],['mother','มารดา',1],['disabled','อุปการะคนพิการ',1],['maternity','ฝากครรภ์/คลอด'],['sso','ประกันสังคม'],['lifeins','ประกันชีวิต'],['healthins','ประกันสุขภาพ'],['parenthealth','สุขภาพพ่อแม่'],['spouseins','ประกันคู่สมรส'],['pension','บำนาญ'],['pvd','กองทุนสำรองฯ'],['gpf','กบข.'],['rmf','RMF'],['nsf','กอช.'],['thaiesg','ThaiESG'],['thaiesgx','ThaiESGX'],['se','วิสาหกิจเพื่อสังคม'],['homeloan','ดอกเบี้ยบ้าน'],['solar','โซลาร์เซลล์'],['art','งานศิลปะ'],['schoolDonate','บริจาคการศึกษา'],['eduDonate','บริจาคกีฬา/รพ.รัฐ'],['genDonate','บริจาคทั่วไป'],['partyDonate','บริจาคพรรค']];
   const gv=id=>{const e=$(id);return e?(parseFloat((e.value||'0').replace(/,/g,''))||0):0;};
   function nonZero(){return NZ.filter(a=>gv(a[0])>0).map(a=>a[1]+' '+gv(a[0]).toLocaleString('th-TH')+(a[2]?' คน':''));}
   function resultLine(){return '<b>'+$('resLbl').textContent+' '+$('resBig').textContent+' บาท</b> · หักเดือนนี้ '+$('rThisMonth').textContent+' บาท';}
