@@ -313,6 +313,8 @@
   @media(max-width:480px){.chat-panel{right:8px;bottom:8px;height:calc(100vh - 20px)}}
 
   .hide{display:none!important}
+  .sum-line{margin:8px 20px 4px;padding:10px 14px;border-radius:10px;background:#f3faf6;border:1px solid #d6efe0;font-size:13px;line-height:1.65;color:var(--fa-navy)}
+  .sum-line b{color:var(--fa-blue-dark);font-weight:600}
   .input-warn{margin-top:6px;font-size:12px;color:#b45309;background:#fff7e6;border-radius:8px;padding:6px 10px;line-height:1.5}
   .rrow.sub span:first-child{padding-left:12px}
 </style>
@@ -331,7 +333,7 @@
 <div class="hero">
   <span class="year-badge">ปีภาษี 2569</span><span class="beta-badge">BETA</span>
   <h1>คำนวณภาษีเงินได้บุคคลธรรมดา มาตรา 40(1) และ 40(2)</h1>
-  <p>กรอกรายได้ต่อเดือนและค่าลดหย่อน ระบบจะคำนวณภาษีให้ทันที ตามอัตราภาษีขั้นบันไดและสิทธิลดหย่อนปี 2569 พร้อมแสดงทั้งภาษีทั้งปีและภาษีเฉลี่ยต่อเดือน</p>
+  <p>กรอกรายได้ต่อเดือนและค่าลดหย่อน ระบบจะคำนวณภาษีให้ทันที ตามอัตราภาษีขั้นบันไดและสิทธิลดหย่อนปี 2569 พร้อมแสดงภาษีทั้งปีและภาษีหัก ณ ที่จ่ายที่ต้องหักในแต่ละเดือน รองรับโบนัส การปรับเงินเดือน และเงินหัก</p>
 </div>
 
 <div class="layout">
@@ -594,13 +596,16 @@
     </div>
 
     <div class="eff-pill">
-      <div class="pill"><div class="pv" id="pillMonth">0</div><div class="pl">ภาษีที่ต้องหักเดือนนี้ (บาท)</div></div>
+      <div class="pill"><div class="pv" id="pillMonth">0</div><div class="pl" id="pillMonthLbl">ภาษีที่ต้องหักเดือนนี้ (บาท)</div></div>
       <div class="pill"><div class="pv" id="pillNet">0</div><div class="pl">เงินได้สุทธิ (บาท)</div></div>
     </div>
 
+    <div class="sum-line" id="sumLine"></div>
+
     <div class="result-rows hide" id="carryBox">
-      <div class="rrow minus" id="rowCarryTax"><span>หักภาษีที่จ่ายไปแล้ว <span class="lbl-muted">(ยกยอดมา)</span></span><span class="v" id="rCarryTax">0</span></div>
-      <div class="rrow key" id="rowRemain"><span>ภาษีคงเหลือที่ต้องชำระ</span><span class="v" id="rRemain">0</span></div>
+      <div class="rrow" id="rowAnnual"><span>ภาษีทั้งปี <span class="lbl-muted">(ประมาณการ)</span></span><span class="v" id="rAnnualTop">0</span></div>
+      <div class="rrow minus" id="rowCarryTax"><span>หักภาษีที่ถูกหักไปแล้ว <span class="lbl-muted">(ยกยอดมา)</span></span><span class="v" id="rCarryTax">0</span></div>
+      <div class="rrow key" id="rowRemain"><span>ภาษีที่เหลือต้องหักถึงสิ้นปี</span><span class="v" id="rRemain">0</span></div>
       <div class="rrow refund hide" id="rowRefund"><span>ภาษีชำระไว้เกิน (ขอคืนได้)</span><span class="v" id="rRefund">0</span></div>
     </div>
 
@@ -631,10 +636,10 @@
       <div class="rrow total"><span>เงินได้สุทธิ</span><span class="v" id="rNet">0</span></div>
       <div class="rrow total"><span>ภาษีเงินได้ทั้งปี</span><span class="v" id="rTax">0</span></div>
       <div class="rows-title" style="margin-top:12px">ภาษีหัก ณ ที่จ่ายรายเดือน</div>
-      <div class="rrow"><span>ภาษีจากเงินได้ประจำ <span class="lbl-muted">(÷ <span id="divMonths">12</span> เดือน)</span></span><span class="v" id="rTaxMonth">0</span></div>
-      <div class="rrow hide" id="rowIrreg"><span>ภาษีจากเงินได้ไม่ประจำ <span class="lbl-muted">(หักเดือนนี้เดือนเดียว)</span></span><span class="v" id="rIrreg">0</span></div>
+      <div class="rrow"><span>ภาษีจากเงินได้ประจำ <span class="lbl-muted">(÷ <span id="divMonths">12</span> เดือน <span id="divRange">ม.ค.–ธ.ค.</span>)</span></span><span class="v" id="rTaxMonth">0</span></div>
+      <div class="rrow hide" id="rowIrreg"><span><span id="rIrregLbl">ภาษีจากเงินได้ไม่ประจำ</span> <span class="lbl-muted">(เฉพาะเดือนนี้)</span></span><span class="v" id="rIrreg">0</span></div>
       <div class="rrow key"><span>ภาษีที่ต้องหักเดือนนี้</span><span class="v" id="rThisMonth">0</span></div>
-      <div class="rrow hide" id="rowNext"><span>เดือนถัดไป <span class="lbl-muted">(ประมาณการ ถ้าไม่มีเงินได้ไม่ประจำ)</span></span><span class="v" id="rNextMonth">0</span></div>
+      <div class="rrow hide" id="rowNext"><span><span id="nextLbl">เดือนถัดไป</span> <span class="lbl-muted">(ต่อเดือน ถ้าไม่มีเงินได้/เงินหักไม่ประจำ)</span></span><span class="v" id="rNextMonth">0</span></div>
     </div>
 
     <div class="result-tabs-wrap">
@@ -914,6 +919,7 @@ function render(){
   $('rowRemain').classList.toggle('hide', isRefund);
   $('rowRefund').classList.toggle('hide', !isRefund);
   $('rCarryTax').textContent = neg(r.carryTax);
+  $('rAnnualTop').textContent = fmt(r.totalTax);
   $('rRemain').textContent   = fmt(r.remain);
   $('rRefund').textContent   = fmt(r.refund);
 
@@ -933,23 +939,51 @@ function render(){
   const irregDelta = r.tax - b.tax;
   const thisMonth = Math.min(r.remain, Math.max(0, regularMonthly + irregDelta));
   const nextMonthly = r.months>1 ? Math.max(0, r.remain - thisMonth) / (r.months-1) : 0;
+  const MN = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const mThis = MN[r.calcMonth-1], mLast = MN[r.lastMonth-1];
+  const range = (a,z)=> a===z ? MN[a-1] : MN[a-1]+'–'+MN[z-1];
+  const hasIrr = Math.abs(irregDelta) >= 0.005;
   $('divMonths').textContent = r.months;
+  $('divRange').textContent = range(r.calcMonth, r.lastMonth);
   $('rTaxMonth').textContent = fmt(regularMonthly);
-  $('rowIrreg').classList.toggle('hide', Math.abs(irregDelta) < 0.005);
-  $('rIrreg').textContent = (irregDelta<0?'-':'')+fmt(Math.abs(irregDelta));
+  $('rowIrreg').classList.toggle('hide', !hasIrr);
+  $('rIrregLbl').textContent = irregDelta >= 0 ? 'ภาษีจากเงินได้ไม่ประจำ' : 'ภาษีลดลงจากเงินหักเดือนนี้';
+  $('rIrreg').textContent = fmt(Math.abs(irregDelta));
+  if(r.months>1) $('nextLbl').textContent = range(r.calcMonth+1, r.lastMonth);
   $('rThisMonth').textContent = fmt(thisMonth);
   $('rowNext').classList.toggle('hide', !(r.months>1));
   $('rNextMonth').textContent = fmt(nextMonthly);
 
   $('pillNet').textContent = fmt(r.net);
-  $('pillMonth').textContent = fmt(thisMonth);
-  // dynamic hero label + value
+  // โหมดเงินเดือนรายเดือน: คำนวณกลางปี / มียอดยกมา / มีรายการไม่ประจำเดือนนี้ → เน้น "ภาษีหักเดือนนี้"
+  const payrollMode = r.calcMonth>1 || hasCarry || hasIrr;
   let heroLbl, heroVal;
-  if(isRefund){ heroLbl='ภาษีชำระไว้เกิน (ขอคืนได้)'; heroVal=r.refund; }
-  else if(hasCarry){ heroLbl='ภาษีคงเหลือที่ต้องชำระ'; heroVal=r.remain; }
+  if(isRefund){ heroLbl='ภาษีถูกหักไว้เกิน (ขอคืนได้)'; heroVal=r.refund; }
+  else if(payrollMode){ heroLbl='ภาษีหัก ณ ที่จ่ายเดือนนี้ ('+mThis+')'; heroVal=thisMonth; }
   else { heroLbl='ภาษีที่ต้องชำระทั้งปี'; heroVal=r.totalTax; }
   $('resLbl').textContent = heroLbl;
   $('resBig').textContent = fmt(heroVal);
+  if(payrollMode && !isRefund){ $('pillMonth').textContent = fmt(r.totalTax); $('pillMonthLbl').textContent = 'ภาษีทั้งปี ประมาณการ (บาท)'; }
+  else { $('pillMonth').textContent = fmt(thisMonth); $('pillMonthLbl').textContent = 'ภาษีที่ต้องหักเดือนนี้ (บาท)'; }
+
+  // ประโยคสรุปภาษาง่าย ๆ
+  let s;
+  if(isRefund){
+    s = 'ภาษีที่ถูกหักไว้แล้ว <b>เกินภาษีทั้งปี</b> — เดือนนี้ไม่ต้องหักเพิ่ม และขอคืนได้ <b>'+fmt(r.refund)+' บาท</b> ตอนยื่นแบบภาษีปลายปี';
+  } else if(r.totalTax < 0.005){
+    s = 'เงินได้ยังไม่ถึงเกณฑ์เสียภาษี — <b>ไม่ต้องหักภาษี</b>';
+  } else {
+    s = 'เดือน '+mThis+' หัก <b>'+fmt(thisMonth)+' บาท</b>';
+    if(hasIrr){
+      s += irregDelta>0
+        ? ' (ปกติ '+fmt(regularMonthly)+' + เงินได้ไม่ประจำ '+fmt(irregDelta)+')'
+        : ' (ปกติ '+fmt(regularMonthly)+' − ลดลงจากเงินหัก '+fmt(-irregDelta)+')';
+    }
+    s += r.months>1
+      ? ' · <span style="white-space:nowrap">'+range(r.calcMonth+1, r.lastMonth)+' หักเดือนละ <b>'+fmt(nextMonthly)+' บาท</b></span>'
+      : ' · เป็นงวดสุดท้าย'+(r.lastMonth<12?'ที่ได้รับเงินเดือน':'ของปี');
+  }
+  $('sumLine').innerHTML = s;
 
   // split table
   $('sp_i1').textContent=fmt(r.income1); $('sp_i2').textContent=fmt(r.income2); $('sp_it').textContent=fmt(r.gross);
